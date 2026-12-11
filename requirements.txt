@@ -1,0 +1,2 @@
+# Python packages for this repo. Install inside WSL, see "What to install" in the README.
+ansible==14.5.0
