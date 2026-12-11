@@ -191,7 +191,34 @@ flowchart LR
 
 ## Deploying from scratch
 
-Before starting I need Proxmox installed, an Ubuntu 24.04 cloud-image template VM (ID 9000), an API token for Terraform, an SSH key for Ansible, and Terraform and Ansible on my PC.
+Before starting I need Proxmox installed, an Ubuntu 24.04 cloud-image template VM (ID 9000), an API token for Terraform, an SSH key for Ansible, and the tools below on my PC.
+
+### What to install
+
+On Windows, in PowerShell:
+
+```powershell
+winget install --id Git.Git
+winget install --id Hashicorp.Terraform
+winget install --id Kubernetes.kubectl
+winget install --id Helm.Helm
+wsl --install -d Ubuntu
+```
+
+In Ubuntu (WSL), from the repo folder. Ansible and its `kubectl` run here:
+
+```bash
+sudo apt update && sudo apt install -y python3-venv
+python3 -m venv ~/.venvs/homelab
+source ~/.venvs/homelab/bin/activate
+pip install -r requirements.txt
+sudo snap install kubectl --classic
+```
+
+Run `source ~/.venvs/homelab/bin/activate` again in each new terminal before using Ansible. The `kubectl` in WSL also needs a kubeconfig for the cluster before step 6.
+
+### Steps
+
 1. **Create the VMs.** Copy `terraform/terraform.tfvars.example` to `terraform.tfvars`, fill it in, and give Terraform the token in the `PROXMOX_VE_API_TOKEN` environment variable.
 
    ```
